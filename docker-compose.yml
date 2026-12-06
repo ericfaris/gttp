@@ -8,6 +8,9 @@ services:
     user: "1000:1000"
     security_opt:
       - no-new-privileges:true
+    # Drop every Linux capability (hardening baseline, sentinel container-baseline check).
+    cap_drop:
+      - ALL
     ports:
       - "127.0.0.1:8100:8100"
     # Chromium needs more shared memory than Docker's tiny 64M default, even
